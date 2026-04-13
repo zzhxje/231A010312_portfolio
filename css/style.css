@@ -1,0 +1,898 @@
+/* 1. Hệ thống màu sắc và giao diện */
+:root {
+    --primary-base: #2563eb;
+    --primary-light: #60a5fa;
+    --primary-dark: #1d4ed8;
+    --bg-color: #f0f4f8;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+}
+
+body.dark-theme {
+    --bg-color: #0b1120;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(15, 23, 42, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* 2. Cài đặt gốc cho toàn trang */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    font-size: 18px; 
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated; 
+}
+
+/* 3. Các class dùng chung */
+.mb-20 { margin-bottom: 20px !important; }
+.mb-35 { margin-bottom: 35px !important; }
+.mb-40 { margin-bottom: 40px !important; }
+.text-center { text-align: center !important; }
+.w-100 { width: 100% !important; }
+
+/* 4. Hiệu ứng kính bóng mờ */
+.glass-nav, .glass-card, .glass-modal > .modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s ease;
+}
+
+/* 5. Thanh điều hướng menu */
+.glass-nav {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    z-index: 1000;
+    border-radius: 50px; 
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo .dot { 
+    color: var(--primary-base); 
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { 
+    color: var(--primary-base); 
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-theme { 
+    width: 24px; 
+    height: 24px; 
+}
+
+/* 6. Bố cục các phần chính */
+section {
+    min-height: 100vh;
+    padding: 120px 5% 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* 7. Phần giới thiệu đầu trang */
+.hero-split-card {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center; 
+    padding: 60px; 
+    gap: 50px; 
+}
+
+.hero-text-left {
+    text-align: left; 
+}
+
+.hero-text-left h1 {
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--text-main), var(--primary-base));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.hero-text-left .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+}
+
+.hero-buttons-left {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+.hero-video-right {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.hero-video-right iframe {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* 8. Thẻ hiển thị dự án */
+.project-card {
+    padding: 20px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px 0 rgba(0,0,0, 0.1);
+    border-color: var(--primary-light);
+}
+
+.project-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.see-more-smart {
+    grid-column: 1 / -1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: color 0.3s ease;
+}
+
+.see-more-smart .arrow {
+    margin-left: 6px; 
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+.see-more-smart:hover { 
+    color: var(--primary-base); 
+}
+
+.see-more-smart:hover .arrow { 
+    transform: translateX(5px); 
+}
+
+/* 9. Trang hồ sơ cá nhân */
+.about-container {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 40px;
+}
+
+.about-profile {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%; 
+    border: 4px solid var(--glass-border);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05); 
+}
+
+.role-text {
+    color: var(--primary-base);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.social-link {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-details h4 {
+    margin-bottom: 15px;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 5px;
+}
+
+.glass-list {
+    list-style: none;
+}
+
+.glass-list li {
+    padding: 8px 15px;
+    margin-bottom: 10px;
+    background: rgba(128, 128, 128, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-base);
+    color: var(--text-muted);
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(128, 128, 128, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.glass-table th, 
+.glass-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-table th {
+    background: rgba(37, 99, 235, 0.1); 
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.glass-table td {
+    color: var(--text-muted);
+}
+
+.glass-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05); 
+}
+
+/* 10. Phần liên hệ và nút bấm */
+.contact-wrapper-centered {
+    width: 100%;
+    max-width: 650px; 
+    margin: 0 auto;
+    padding: 50px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-primary { 
+    background: var(--primary-base); 
+    color: #fff; 
+}
+
+.btn-primary:hover { 
+    background: var(--primary-light); 
+}
+
+.btn-submit { 
+    width: 100%; 
+    margin-top: 10px; 
+}
+
+/* 11. Ô nhập liệu và hiệu ứng chữ nổi */
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.input-group input,
+.input-group textarea,
+.glass-select {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(128, 128, 128, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.input-group textarea {
+    resize: vertical; 
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.glass-select:focus {
+    border-color: var(--primary-base);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.input-group label {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: -26px; 
+    left: 5px;  
+    transform: translateY(0) scale(0.9);
+    background: transparent;
+    padding: 0;
+    color: var(--primary-base);
+    font-weight: 700;
+    text-shadow: none; 
+}
+
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    opacity: 0;
+    visibility: hidden; 
+}
+
+.error-text {
+    position: absolute;
+    bottom: -22px; 
+    left: 10px;
+    font-size: 0.8rem;
+    color: #ef4444; 
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.input-group.invalid input {
+    border-color: #ef4444; 
+}
+
+.input-group.invalid .error-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 12. Nút chọn tùy chỉnh */
+.glass-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 15px;
+}
+
+.glass-select option {
+    background: var(--bg-color);
+    color: var(--text-main);
+}
+
+.radio-group-container {
+    margin-bottom: 25px;
+}
+
+.radio-title {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    margin-left: 5px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    background: rgba(128, 128, 128, 0.05);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.radio-label {
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-label input[type="radio"] {
+    display: none; 
+}
+
+.radio-custom {
+    display: block;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    background: var(--primary-base);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* 13. Cửa sổ bật lên (Modal) */
+.glass-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.glass-modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.glass-modal .modal-content {
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+    position: relative;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.glass-modal.hidden .modal-content {
+    transform: scale(0.9); 
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.close-btn:hover { 
+    color: var(--text-main); 
+}
+
+/* 14. Trình phát nhạc */
+.edge-widget {
+    position: fixed;
+    top: 30%; 
+    right: 0;
+    width: 280px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    border-radius: 20px 0 0 20px; 
+    border-right: none;
+    z-index: 1500;
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.edge-widget.retracted {
+    transform: translateX(calc(100% - 40px));
+}
+
+.widget-tab {
+    width: 40px;
+    height: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--glass-border);
+}
+
+.widget-tab .arrow-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.4s ease;
+}
+
+.edge-widget.retracted .widget-tab .arrow-icon {
+    transform: rotate(180deg); 
+}
+
+.music-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 40px);
+    padding: 0 15px;
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-disk {
+    font-size: 1.5rem;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused; 
+}
+
+.music-disk.playing {
+    animation-play-state: running;
+}
+
+.music-text h4 { 
+    font-size: 0.9rem; 
+    margin: 0; 
+}
+
+.music-text p { 
+    font-size: 0.7rem; 
+    color: var(--text-muted); 
+    margin: 0; 
+}
+
+/* 15. Nút và hiệu ứng nhạc */
+.btn-play {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: var(--primary-base);
+    color: white;
+    border: 1px solid var(--primary-light);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-play .icon-svg {
+    width: 22px;
+    height: 22px;
+    z-index: 2;
+}
+
+.btn-play:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.6);
+    background: var(--primary-light);
+}
+
+.btn-play.is-playing {
+    animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+@keyframes spin { 
+    100% { transform: rotate(360deg); } 
+}
+
+/* 16. Chân trang */
+.glass-footer {
+    width: 100%;
+    padding: 25px 0;
+    margin-top: 60px;
+    background: var(--glass-bg);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    width: 100%;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted); 
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.social-icon {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.4s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-base);
+    border-color: var(--primary-light);
+    color: #ffffff; 
+    transform: translateY(-8px); 
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4); 
+}
+
+.social-links a:hover .social-icon {
+    transform: scale(1.15) rotate(5deg); 
+}
+
+/* 17. Giao diện điện thoại và máy tính bảng */
+@media (max-width: 992px) {
+    html { 
+        font-size: 16px; 
+    }
+    
+    .hero-split-card {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
+        gap: 40px;
+    }
+    
+    .hero-text-left {
+        text-align: center; 
+    }
+    
+    .hero-buttons-left {
+        justify-content: center;
+    }
+    
+    /* Mobile navigation */
+    .nav-links {
+        display: none;
+    }
+    
+    .glass-nav {
+        padding: 12px 20px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    html { 
+        font-size: 15px; 
+    }
+
+    .hero-text-left h1 { 
+        font-size: 2rem; 
+    }
+    
+    .hero-buttons-left { 
+        flex-direction: column; 
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .hero-buttons-left .btn { 
+        width: 100%; 
+        text-align: center;
+        padding: 14px 20px;
+    }
+    
+    .about-container { 
+        grid-template-columns: 1fr; 
+        text-align: center; 
+    }
+    
+    .glass-table th, .glass-table td { 
+        font-size: 0.9rem; 
+        padding: 10px; 
+    }
+
+    .contact-wrapper-centered {
+        padding: 30px 20px;
+    }
+    
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .project-card { 
+        padding: 15px; 
+    }
+    
+    .project-img-placeholder { 
+        height: 180px;
+        margin-bottom: 15px;
+    }
+    
+    .project-info h3 { 
+        font-size: 1.1rem; 
+        margin-bottom: 8px; 
+    }
+    
+    .project-info p { 
+        font-size: 0.875rem;
+        line-height: 1.6; 
+    }
+    
+    .see-more-smart {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        min-height: 50px;
+        padding: 15px 25px;
+        gap: 10px;
+        background: rgba(37, 99, 235, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        margin-top: 10px;
+        color: var(--text-main);
+    }
+    
+    .see-more-smart .arrow {
+        margin-left: 8px;
+        margin-bottom: 0;
+        font-size: 1.2rem;
+        color: var(--primary-base);
+        transition: transform 0.3s ease;
+    }
+    
+    .see-more-smart:hover .arrow {
+        transform: translateX(5px);
+    }
+    
+    .edge-widget {
+        width: 240px;
+        top: 40%;
+    }
+    
+    .edge-widget.retracted {
+        transform: translateX(calc(100% - 35px));
+    }
+    
+    .widget-tab {
+        width: 35px;
+    }
+    
+    section {
+        padding: 100px 20px 40px;
+    }
+    
+    .hero-split-card {
+        padding: 30px 20px;
+    }
+    
+    /* Footer social icons smaller on mobile */
+    .social-links a {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .social-icon {
+        width: 20px;
+        height: 20px;
+    }
+}

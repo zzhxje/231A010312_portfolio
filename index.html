@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+	
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme"> <header class="glass-nav">
+        <div class="logo">Đức<span class="dot">.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#hero">Trang chủ</a></li>
+				<li><a href="profile.html">Hồ sơ</a></li>
+                <li><a href="#showcase">Dự án</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+        
+        <button id="theme-toggle" aria-label="Chuyển đổi giao diện">
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="glass-card hero-split-card">
+                
+                <div class="hero-text-left">
+                    <h1 class="typing-text">Xin chào, tôi là Đức.</h1>
+                    <p class="subtitle">Man is condemned to be free.</p>
+                    <div class="hero-buttons-left">
+                        <a href="#showcase" class="btn btn-primary glass-btn">Xem dự án</a>
+                        <a href="profile.html" class="btn btn-secondary glass-btn">Xem thêm về tôi ➔</a>
+                    </div>
+                </div>
+
+                <div class="hero-video-right">
+                    <iframe 
+                        src="https://www.youtube.com/embed/Tuw8hxrFBH8?autoplay=1&mute=1&loop=1&playlist=Tuw8hxrFBH8&controls=0&modestbranding=1"                        
+						title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                
+            </div>
+        </section>
+		
+        <section id="showcase" class="showcase-section">
+            <h2 class="section-title">Các Dự Án Nổi Bật</h2>
+            <div class="grid-container">
+                
+                <article class="glass-card project-card" data-modal="modal-game">
+                    <div class="project-img-placeholder">
+                        <img src="images/game.png" alt="Dự án Game Indie" style="image-rendering: pixelated;">
+                    </div>
+                    <div class="project-info">
+                        <h3>Indie Game</h3>
+                        <p>Tự do là một bản án, và trên chiếc Cub cũ, tôi chọn cầm lái bản án ấy để đi tìm lại những mảnh ghép tâm hồn đã đánh rơi giữa hào quang phố thị.</p>
+                    </div>
+                </article>
+
+                <article class="glass-card project-card" data-modal="modal-art">
+                    <div class="project-img-placeholder">
+                        <img src="images/hoacaphe.png" alt="64x64 Pixel Art" style="image-rendering: pixelated;">
+                    </div>
+                    <div class="project-info">
+                        <h3>Hoa cà phê</h3>
+                        <p>Website thương hiệu tích hợp trải nghiệm người dùng hiện đại, tập trung vào nghệ thuật sắp đặt hình ảnh và cơ chế tương tác mượt mà nhằm truyền tải giá trị cốt lõi của sản phẩm.</p>
+                    </div>
+                </article>
+
+                <article class="glass-card project-card" data-modal="modal-meta">
+                    <div class="project-img-placeholder">
+                        <img src="images/cine.png" alt="Phân tích dữ liệu">
+                    </div>
+                    <div class="project-info">
+                        <h3>CineDiscover</h3>
+                        <p>Hệ thống quản trị nội dung số tập trung vào tối ưu hóa trải nghiệm người dùng thông qua thuật toán lọc đa điều kiện và giao diện Adaptive Design hiện đại.</p>
+                    </div>
+                </article>
+                
+                <a href="projects.html" class="see-more-smart">
+                    <span class="text">Xem thêm</span>
+                    <span class="arrow">➔</span>
+                </a>
+
+            </div> </section> <section id="contact" class="contact-section">
+            <div class="glass-card contact-wrapper-centered">
+                <h2 class="section-title mb-20">Kết Nối Với Tôi</h2>
+                <p class="subtitle text-center mb-40">Rất mong được lắng nghe và hợp tác trong tương lai</p>
+                
+                <form id="contactForm" novalidate>
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" required placeholder=" ">
+                        <label for="email">Địa chỉ Email của bạn</label>
+                        <span class="error-text" id="emailError">Email không hợp lệ. Vui lòng kiểm tra lại!</span>
+                    </div>
+
+                    <div class="input-group">
+                        <textarea id="message" name="message" rows="3" placeholder=" "></textarea>
+                        <label for="message">Mong muốn của bạn...</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary glass-btn btn-submit">Gửi Thông Điệp</button>
+                </form>
+            </div>
+        </section>
+	</main> <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="social-links">
+                
+                <a href="https://facebook.com/zzhxje" target="_blank" aria-label="Facebook">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                
+                <a href="https://instagram.com/zzhxje" target="_blank" aria-label="Instagram">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                
+                <a href="https://github.com/zzhxje" target="_blank" aria-label="GitHub">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="glass-modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <h3 id="modalTitle">Tiêu đề dự án</h3>
+            <div id="modalBody">
+                <p>Chi tiết về logic xử lý, vòng lặp hoặc các thuật toán được áp dụng trong dự án này sẽ được hiển thị ở đây thông qua JavaScript khi người dùng nhấp vào Card.</p>
+            </div>
+        </div>
+    </div>
+	
+	<div id="musicWidget" class="glass-card edge-widget retracted">
+        <button id="toggleMusicBtn" class="widget-tab" aria-label="Đóng mở nhạc">
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline> 
+            </svg>
+        </button>
+
+        <div class="music-content">
+            <div class="music-info">
+                <div class="music-text">
+                    <h4>Nhức tiềm thức</h4>
+                    <p>Hà An Huy</p>
+                </div>
+            </div>
+            
+            <audio id="bgAudio" loop>
+                <source src="audio/nhuctiemthuc.mp3" type="audio/mpeg">
+            </audio>
+
+            <button id="playPauseBtn" class="btn-play glass-btn">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 6.75C7 5.79 8.04 5.19 8.87 5.67L18.06 10.92C18.89 11.4 18.89 12.6 18.06 13.08L8.87 18.33C8.04 18.81 7 18.21 7 17.25V6.75Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

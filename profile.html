@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-page-bg {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 15px 40px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            transition: background 1s ease;
+        }
+
+        .about-container-smart {
+            box-sizing: border-box; 
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        @media (min-width: 769px) {
+            .about-container-smart {
+                display: grid;
+                grid-template-columns: 1fr 2.2fr;
+                gap: 50px;
+                text-align: left;
+                align-items: center;
+                padding: 50px 60px; 
+            }
+            .about-profile { 
+                border-right: 1px solid var(--glass-border); 
+                padding-right: 40px; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-container-smart {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .about-details { 
+                text-align: left; 
+                width: 100%; 
+            }
+            .profile-name {
+                font-size: 1.4rem;
+            }
+            .avatar-box {
+                width: 150px;
+                height: 150px;
+            }
+            .section-heading {
+                font-size: 1.2rem;
+            }
+            .profile-bio, .list-item-styled {
+                font-size: 0.9rem;
+            }
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .avatar-box:hover { transform: scale(1.1) rotate(3deg); }
+        
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--primary-base);
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.5);
+            background: #fff;
+            padding: 4px;
+        }
+
+        .profile-name {
+            font-size: 1.6rem; 
+            margin-bottom: 5px; 
+            color: var(--text-main);
+        }
+        
+        .role-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(37, 99, 235, 0.15);
+            color: var(--primary-light);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .btn-github {
+            width: 100%; 
+            margin-top: 10px;
+        }
+
+        .section-block {
+            margin-bottom: 35px;
+        }
+
+        .section-heading {
+            font-size: 1.3rem; 
+            border-bottom: 1px solid var(--glass-border); 
+            padding-bottom: 10px; 
+            margin-bottom: 15px; 
+            color: var(--text-main);
+        }
+
+        .profile-bio {
+            color: var(--text-muted); 
+            line-height: 1.8;
+        }
+
+        .glass-list li strong {
+            color: var(--text-main);
+        }
+        
+        .list-item-styled {
+            padding: 12px 15px; 
+            margin-bottom: 10px; 
+            background: rgba(128,128,128,0.05); 
+            border-left: 4px solid var(--primary-base); 
+            border-radius: 8px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="light-theme">
+    
+    <header class="glass-nav">
+        <div class="logo">Đức<span class="dot">.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"> Quay lại trang chủ</a></li> 
+            </ul>
+        </nav>
+        <button id="theme-toggle" aria-label="Chuyển đổi giao diện">
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <main class="profile-page-bg" id="dynamicBg">
+        <div class="glass-card about-container-smart">
+            
+            <div class="about-profile">
+                <div class="avatar-box" id="easterEggTrigger">
+                    <img src="images/avatar.jpg" alt="Nguyễn Minh Đức">
+                </div>
+                <h3 class="profile-name">Nguyễn Minh Đức</h3>
+                <span class="role-tag">Developer</span>
+                <a href="https://github.com/zzhxje" target="_blank" class="btn btn-primary glass-btn btn-github">
+                    GitHub ➔
+                </a>
+            </div>
+
+            <div class="about-details">
+                <div class="section-block">
+                    <h4 class="section-heading">Về bản thân</h4>
+                    <p class="profile-bio">
+                        Tận dụng tư duy hệ thống và cấu trúc hạ tầng mạng, tôi tập trung phát triển mã nguồn thực thi và tối ưu hóa logic hệ thống. Ưu tiên hiệu suất vận hành và tính thực tế của sản phẩm.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="section-heading">Sở thích & Kỹ năng</h4>
+                    <ul class="glass-list" style="list-style: none; padding: 0;">
+                        <li class="list-item-styled">
+                            <strong>Đồ họa:</strong> Thiết kế và tối ưu hóa Asset, kiểm soát bảng màu Palette giới hạn cho các dự án nâng cao.
+                        </li>
+                        <li class="list-item-styled">
+                            <strong>Ngôn ngữ lập trình:</strong> Sử dụng thành thạo C++ , HTML5/CSS3 và tư duy lập trình hướng đối tượng.
+                        </li>
+                        <li class="list-item-styled">
+                            <strong>Phân tích kỹ thuật:</strong> Có khả năng phân tích cấu trúc mã nguồn, modding file hệ thống và xây dựng thuật toán cân bằng cho các hệ thống.
+                        </li>
+						<li class="list-item-styled">
+                            <strong>AI- Assisted Development:</strong> Thành thạo quy trình phát triển phần mềm trên Cursor, tối ưu hóa tốc độ triển khai mã nguồn thông qua kỹ thuật Prompt Engineering và kiểm soát chất lượng code do AI tạo ra.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        const trigger = document.getElementById('easterEggTrigger');
+        const background = document.getElementById('dynamicBg');
+
+        if (trigger && background) {
+            trigger.addEventListener('click', () => {
+                // Thuật toán bốc màu Gradient trầm (giữ vibe Indie)
+                const hue = Math.floor(Math.random() * 360);
+                const nextHue = (hue + 45) % 360;
+                
+                background.style.background = `linear-gradient(135deg, hsl(${hue}, 60%, 15%) 0%, hsl(${nextHue}, 60%, 10%) 100%)`;
+                
+                trigger.style.transform = 'scale(1.1) rotate(-5deg)';
+                setTimeout(() => trigger.style.transform = 'scale(1) rotate(0deg)', 200);
+            });
+        }
+    </script>
+</body>
+</html>

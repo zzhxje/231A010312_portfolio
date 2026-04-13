@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .projects-wrapper {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .projects-subtitle {
+            text-align: center; 
+            color: var(--text-muted); 
+            margin-bottom: 60px;
+        }
+        
+        .tag-wip {
+            border-color: transparent !important; 
+            background: var(--primary-base) !important; 
+            color: white !important;
+        }
+        
+        .mt-10 { margin-top: 10px; }
+        .mb-5 { margin-bottom: 5px; }
+        .mb-0 { margin-bottom: 0; }
+
+        .pro-card {
+            display: flex;
+            flex-direction: row;
+            gap: 35px;
+            padding: 30px;
+            border-radius: 20px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .pro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+        }
+
+        .pro-img-box {
+            flex: 1;
+            min-width: 280px;
+            height: 240px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--glass-border);
+        }
+
+        .pro-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .pro-card:hover .pro-img-box img {
+            transform: scale(1.08); 
+        }
+
+        .pro-info {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pro-title {
+            font-size: 1.6rem;
+            color: var(--primary-base);
+            margin-bottom: 12px;
+        }
+
+        .pro-desc {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .pro-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pro-tag {
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            border-radius: 30px;
+            background: rgba(128, 128, 128, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .coming-soon-card {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 60px 30px;
+            border: 2px dashed var(--glass-border);
+            background: rgba(128, 128, 128, 0.02);
+            gap: 15px;
+        }
+
+        .coming-soon-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-base);
+        }
+
+        .pulse-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.5; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .projects-wrapper {
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+            
+            .projects-grid {
+                gap: 30px;
+                padding: 0 15px;
+            }
+            
+            .projects-subtitle {
+                margin-bottom: 40px;
+                font-size: 0.95rem;
+            }
+            
+            .pro-card {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+            .pro-img-box {
+                min-width: 100%;
+                height: 200px;
+            }
+            .pro-title {
+                font-size: 1.4rem;
+            }
+            .pro-desc {
+                font-size: 0.9rem;
+            }
+            .pro-tag {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    
+    <header class="glass-nav">
+        <div class="logo">Đức<span class="dot">.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"> Quay lại trang chủ</a></li> 
+            </ul>
+        </nav>
+        <button id="theme-toggle" aria-label="Chuyển đổi giao diện">
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <main class="projects-wrapper">
+        <section class="projects-hub">
+            <h2 class="section-title">Kho Lưu Trữ Dự Án</h2>
+            <p class="projects-subtitle">Tập hợp những sản phẩm tâm huyết từ Code đến Pixel Art.</p>
+            
+            <div class="projects-grid">
+                
+                <article class="glass-card pro-card">
+                    <div class="pro-img-box">
+                        <img src="images/game.png" alt="Dự án Game Indie">
+                    </div>
+                    <div class="pro-info">
+                        <h3 class="pro-title">Indie Game</h3>
+                        <p class="pro-desc">Tựa game phiêu lưu kể chuyện qua góc nhìn ngôi thứ ba, tập trung vào kỹ thuật Cinematic Storytelling. Game là hành trình qua 6 chương tâm lý, sử dụng hệ thống Inner Monologue (độc thoại nội tâm) và Logic lựa chọn để định hình kết cục của nhân vật.</p>
+                        <div class="pro-tags">
+                            <span class="pro-tag">Unity Engine</span>
+                            <span class="pro-tag">Storytelling</span>
+                            <span class="pro-tag">Pixel Art</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card pro-card">
+                    <div class="pro-img-box">
+                        <img src="images/hoacaphe.png" alt="Web Design">
+                    </div>
+                    <div class="pro-info">
+                        <h3 class="pro-title">Hoa Cà Phê</h3>
+                        <p class="pro-desc">Thiết kế giao diện tối giản với hệ thống Smart Header tự thích nghi theo hành vi cuộn của người dùng. Tích hợp bộ giải pháp trình chiếu sản phẩm bao gồm Hero Slider tự động và Carousel tương tác, tối ưu hóa tỷ lệ chuyển đổi thị giác.</p>
+                        <div class="pro-tags">
+                            <span class="pro-tag">Vanilla JS</span>
+                            <span class="pro-tag">UI/UX Design</span>
+						    <span class="pro-tag">Web Branding</span>
+
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card pro-card">
+                    <div class="pro-img-box">
+                        <img src="images/cine.png" alt="Web Design">
+                    </div>
+                    <div class="pro-info">
+                        <h3 class="pro-title">CineDiscover</h3>
+                        <p class="pro-desc">Ứng dụng xử lý dữ liệu động với danh sách phim, tích hợp thuật toán tìm kiếm thông minh kết hợp logic lọc đa thể loại (Logic AND) và kỹ thuật Debounce để tối ưu hiệu suất thực thi.</p>
+                        <div class="pro-tags">
+                            <span class="pro-tag">JavaScript ES6</span>
+                            <span class="pro-tag">Algorithms</span>
+							<span class="pro-tag">Data Processing</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card pro-card coming-soon-card">
+                    <div class="pulse-icon">⏳</div>
+                    <h3 class="pro-title mb-5">Coming Soon</h3>
+                    <p class="pro-desc mb-0">Sẽ sớm ra mắt.</p>
+                    <div class="pro-tags mt-10">
+                        <span class="pro-tag tag-wip">Work in Progress</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
